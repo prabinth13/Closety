@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 export const db = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "http://localhost:54321",
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "missing");
+  "https://zvzkaentbauurkqwibpy.supabase.co",
+  "sb_publishable_tH3gRA_xF_bqcZv-vCMd2g_cYrpXfGp");
 export type Item = { id: string; name: string; category: string; color: string; season: string; style: string; image_url: string; url?: string };
 export async function getItems(): Promise<Item[]> {
   const { data, error } = await db.from("wardrobe_items").select("*").order("created_at", { ascending: false });
